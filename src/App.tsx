@@ -8,6 +8,7 @@ import MatrixBackground from './components/MatrixBackground';
 import LegalBanner from './components/LegalBanner';
 import Logo from './components/Logo';
 import ProgressBar from './components/ProgressBar';
+import InstallPrompt from './components/InstallPrompt';
 import Module1Intro from './modules/Module1Intro';
 import Module2Interfaces from './modules/Module2Interfaces';
 import Module3MonitorMode from './modules/Module3MonitorMode';
@@ -79,6 +80,8 @@ export default function App() {
     <div className="min-h-screen relative">
       <MatrixBackground opacity={route === 'home' ? 0.22 : 0.1} />
       <div className="fixed inset-0 grid-bg opacity-30 pointer-events-none -z-10" />
+
+      <InstallPrompt />
 
       <AnimatePresence mode="wait">
         {route === 'home' ? (

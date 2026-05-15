@@ -8,6 +8,8 @@ Plataforma web educativa para aprender los fundamentos de la **auditoría Wi-Fi*
 > **laboratorios autorizados** y aprendizaje. Usar las técnicas mostradas contra
 > redes ajenas sin permiso es ilegal.
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FWilGomezGit%2FWiFiEthicalLab&project-name=wifi-ethical-lab&repository-name=wifi-ethical-lab)
+
 ## Características
 
 - 7 módulos guiados (introducción, interfaces, modo monitor, escaneo, monitoreo, laboratorio, terminal).
@@ -16,6 +18,7 @@ Plataforma web educativa para aprender los fundamentos de la **auditoría Wi-Fi*
 - Sistema de progreso + logros guardado en `localStorage`.
 - Diseño futurista oscuro tipo dashboard hacker (verde neón + azul eléctrico).
 - Animaciones suaves, fondo matrix, efectos glow, totalmente responsive.
+- **PWA**: instalable en Android/iOS/Windows/Mac/Linux, funciona offline.
 
 ## Stack
 
@@ -43,6 +46,36 @@ src/
   modules/                 # Module1..7 (contenido de cada paso del curso)
   index.css                # Tailwind + utilidades cyber
 ```
+
+## Deploy en Vercel
+
+**Opción 1 — un click:** pulsa el botón "Deploy with Vercel" de arriba e inicia
+sesión con tu cuenta de GitHub. Vercel detectará el proyecto Vite y lo
+desplegará automáticamente.
+
+**Opción 2 — CLI:**
+
+```bash
+npm i -g vercel
+vercel            # deploy preview
+vercel --prod     # deploy a producción
+```
+
+La config está en [`vercel.json`](./vercel.json): framework Vite, output `dist/`,
+rewrites SPA hacia `index.html` y headers de cache para assets y el service worker.
+
+## Instalar como app (PWA)
+
+Una vez desplegada (o servida sobre HTTPS / `localhost`):
+
+- **Android / Chrome**: aparecerá un banner "Instalar". También: menú ⋮ →
+  "Instalar aplicación".
+- **iOS / Safari**: botón compartir → "Añadir a pantalla de inicio".
+- **Escritorio / Chrome o Edge**: icono de instalar (⊕) en la barra de
+  direcciones, o menú → "Instalar WiFi Ethical Lab".
+
+La app queda con su icono, sin barra del navegador, y funciona **offline**
+después de la primera carga (precache vía Workbox).
 
 ## Esta app NO ejecuta nada real
 
