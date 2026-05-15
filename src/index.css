@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  background: #05070a;
+}
+
+body {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: #e6f1ff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(0, 255, 136, 0.35); color: #fff; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0b1018; }
+::-webkit-scrollbar-thumb { background: #1a2230; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #00d4ff55; }
+
+@layer components {
+  .panel {
+    @apply bg-cyber-panel/80 border border-cyber-line rounded-xl backdrop-blur-md;
+  }
+  .neon-btn {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-lg font-mono uppercase tracking-widest text-sm
+           border border-cyber-green text-cyber-green hover:bg-cyber-green hover:text-black
+           transition-all duration-200 shadow-glow-green;
+  }
+  .blue-btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono uppercase tracking-widest text-xs
+           border border-cyber-blue text-cyber-blue hover:bg-cyber-blue hover:text-black
+           transition-all duration-200 shadow-glow-blue;
+  }
+  .ghost-btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono uppercase tracking-widest text-xs
+           border border-cyber-line text-white/70 hover:text-white hover:border-white/40
+           transition-all duration-200;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-widest border;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* Terminal cursor */
+.term-cursor::after {
+  content: '▍';
+  margin-left: 2px;
+  color: #00ff88;
+  animation: blink 1s steps(2) infinite;
+}
+
+/* Scanline overlay */
+.scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 136, 0.05) 50%,
+    transparent 100%
+  );
+  height: 30%;
+  animation: scan 6s linear infinite;
+}
